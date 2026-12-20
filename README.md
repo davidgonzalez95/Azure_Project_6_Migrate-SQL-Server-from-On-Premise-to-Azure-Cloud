@@ -8,17 +8,18 @@ This project outlines the process of migrating an on-premise PostgreSQL database
 
 1. [Project Description](#project-description)
 2. [Technical Components](#technical-components)
-3. [Project Structure](#project-structure)
-4. [Detailed Steps](#detailed-steps)
+3. [Data Architecture](#data-architecture)
+4. [Project Structure](#project-structure)
+5. [Detailed Steps](#detailed-steps)
    - [Step 1: Setting Up Azure Database for PostgreSQL](#step-1-setting-up-azure-database-for-postgresql)
    - [Step 2: Configuring Firewall Rules](#step-2-configuring-firewall-rules)
    - [Step 3: Connecting to the Azure PostgreSQL Server](#step-3-connecting-to-the-azure-postgresql-server)
    - [Step 4: Backing Up the On-Premise Database](#step-4-backing-up-the-on-premise-database)
    - [Step 5: Restoring the Database to Azure](#step-5-restoring-the-database-to-azure)
    - [Step 6: Verifying the Migration](#step-6-verifying-the-migration)
-5. [Reproducing the Migration with Scripts](#reproducing-the-migration-with-scripts)
-6. [Considerations and Best Practices](#considerations-and-best-practices)
-7. [Conclusion](#conclusion)
+6. [Reproducing the Migration with Scripts](#reproducing-the-migration-with-scripts)
+7. [Considerations and Best Practices](#considerations-and-best-practices)
+8. [Conclusion](#conclusion)
 
 ---
 
@@ -40,6 +41,12 @@ The project covers the following key areas:
 - **Azure Database for PostgreSQL Flexible Server**: A fully managed PostgreSQL database service used as the target for the migration.
 - **pgAdmin**: A popular open-source administration and management tool for PostgreSQL.
 - **Azure Data Studio**: A cross-platform database tool for managing and verifying the migrated database.
+
+---
+
+## Data Architecture
+
+<img src="Pictures/Architecture_Project_06.png" alt="image" width="550" height="auto">
 
 ---
 
