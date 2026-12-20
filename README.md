@@ -16,8 +16,9 @@ This project outlines the process of migrating an on-premise PostgreSQL database
    - [Step 4: Backing Up the On-Premise Database](#step-4-backing-up-the-on-premise-database)
    - [Step 5: Restoring the Database to Azure](#step-5-restoring-the-database-to-azure)
    - [Step 6: Verifying the Migration](#step-6-verifying-the-migration)
-5. [Considerations and Best Practices](#considerations-and-best-practices)
-6. [Conclusion](#conclusion)
+5. [Reproducing the Migration with Scripts](#reproducing-the-migration-with-scripts)
+6. [Considerations and Best Practices](#considerations-and-best-practices)
+7. [Conclusion](#conclusion)
 
 ---
 
@@ -69,20 +70,20 @@ The project is structured around the key phases of the migration process:
 2. Create a new server, specifying the server name, region, and PostgreSQL version.
 3. Configure the compute and storage resources based on workload requirements.
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_01.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_01.png" alt="image" width="700" height="auto">
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_02.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_02.png" alt="image" width="700" height="auto">
 
 ### Step 2: Configuring Firewall Rules
 1. Navigate to the **Firewall rules** section of the Azure PostgreSQL server.
 2. Add the necessary IP addresses to allow access to the server.
 3. Save the firewall rules.
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_03.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_03.png" alt="image" width="700" height="auto">
 
-(Can generate error when you try to conect on PostgreSQL)
+If your IP address is not in the firewall rules, the connection fails with this error:
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_04-error.png" alt="image" width="500" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_04-error.png" alt="image" width="500" height="auto">
 
 ### Step 3: Connecting to the Azure PostgreSQL Server
 1. Use **pgAdmin** or **Azure Data Studio** to connect to the Azure PostgreSQL server.
@@ -90,25 +91,25 @@ The project is structured around the key phases of the migration process:
 
 #### pgAdmin:
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_04.png" alt="image" width="500" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_04.png" alt="image" width="500" height="auto">
 
 #### Azure Data Studio:
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_05.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_05.png" alt="image" width="700" height="auto">
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_06.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_06.png" alt="image" width="700" height="auto">
 
 ### Step 4: Backing Up the On-Premise Database
 1. Use the **pgAdmin** to back up the on-premise PostgreSQL database.
-2. Save the backup file in a suitable format, such as a `.sql` file.
+2. Save the backup file in **Tar** format. The backup used in this project is [`Database/dvdrental_azure.tar`](Database/dvdrental_azure.tar) (PostgreSQL 17, the `dvdrental` sample database).
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_07.png" alt="image" width="500" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_07.png" alt="image" width="500" height="auto">
 
 ### Step 5: Restoring the Database to Azure
 1. Use the **pgAdmin** to restore the backup file to the Azure PostgreSQL server.
 2. Verify the restoration process to ensure data integrity.
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_08.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_08.png" alt="image" width="700" height="auto">
 
 ### Step 6: Verifying the Migration
 1. Connect to the migrated database in Azure using **pgAdmin** or **Azure Data Studio**. (We check in this case only on Azure Data Studio)
@@ -117,9 +118,47 @@ The project is structured around the key phases of the migration process:
 
 #### Azure Data Studio:
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_09.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_09.png" alt="image" width="700" height="auto">
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_6_Migrate-SQL-Server-from-On-Premise-to-Azure-Cloud/blob/main/Pictures/azure_migrate_database__postgresql_step_10.png" alt="image" width="700" height="auto">
+<img src="Pictures/azure_migrate_database__postgresql_step_10.png" alt="image" width="700" height="auto">
+
+---
+
+## Reproducing the Migration with Scripts
+
+The steps above use the Azure portal and pgAdmin. The same migration can be run from the command line with the
+scripts in [`scripts/`](scripts), so it is repeatable and easy to review:
+
+| Script | Step | What it does |
+|---|---|---|
+| [`01_create_azure_server.sh`](scripts/01_create_azure_server.sh) | 1-2 | Creates the resource group, the Flexible Server, a firewall rule for your public IP and the database (Azure CLI). |
+| [`02_backup_source.sh`](scripts/02_backup_source.sh) | 4 | Backs up the on-premise database with `pg_dump` (Tar format, without owners or grants). |
+| [`03_restore_to_azure.sh`](scripts/03_restore_to_azure.sh) | 5 | Restores the backup into Azure with `pg_restore` over TLS (`sslmode=require`). |
+| [`04_verify_migration.sh`](scripts/04_verify_migration.sh) | 6 | Compares source and Azure: number of tables, views, functions and sequences, and the exact row count of every table. Exits with an error if anything differs. |
+
+```bash
+cp scripts/config.env.example scripts/config.env   # fill in names, region and users
+az login
+export AZ_ADMIN_PASSWORD='...'   # Azure admin password, never stored in the repository
+export PGPASSWORD='...'          # on-premise password (or use ~/.pgpass)
+
+./scripts/01_create_azure_server.sh
+./scripts/02_backup_source.sh       # skip it to use the backup already in Database/
+./scripts/03_restore_to_azure.sh
+./scripts/04_verify_migration.sh
+```
+
+Requirements: Azure CLI and the PostgreSQL client tools. `pg_restore` must be at least the version that created the
+backup (17 for the file in `Database/`).
+
+Ownership and grants are not restored (`--no-owner --no-privileges`): on Azure the admin user is not a superuser and
+the on-premise `postgres` role does not exist, so they would only produce errors.
+
+To avoid charges after the test, delete the resource group:
+
+```bash
+az group delete --name rg-pg-migration --yes
+```
 
 ---
 
